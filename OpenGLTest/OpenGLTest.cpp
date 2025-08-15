@@ -1,20 +1,92 @@
-// OpenGLTest.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
-
+#include <./SDL.h >
 #include <iostream>
+#include <glad/glad.h>
+//Globals
+int gScreenWidth = 640;
+int gScreenHeight = 480;
+SDL_Window* gGraphicsApplicationWindow = nullptr;
+SDL_GLContext gOpenGLContext = nullptr;
+bool gQuit = false; //if true, we quit
 
-int main()
+void GetOpenGLVersionInfo() 
 {
-    std::cout << "Hello World!\n";
+	std::cout << "Vendor:" << glGetString(GL_VENDOR) << std::endl;
+	std::cout << "Renderer:" << glGetString(GL_RENDERER) << std::endl;
+	std::cout << "Version:" << glGetString(GL_VERSION) << std::endl;
+	std::cout << "Shading Language:" << glGetString(GL_SHADING_LANGUAGE_VERSION) << std::endl;
 }
+void InitializeProgram()
+{
+	if (SDL_Init(SDL_INIT_VIDEO) < 0)
+	{
+		std::cout << "SDL2 could not initialize video subsystem"
+			<< std::endl;
+		exit(1);
+	}
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
+	SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
+	SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
+	gGraphicsApplicationWindow = SDL_CreateWindow("OpenGL Window", 100, 100, gScreenWidth, gScreenHeight, SDL_WINDOW_OPENGL);
+	if (gGraphicsApplicationWindow == nullptr)
+	{
+		std::cout << "SDL_Window was not able to be created" << std::endl;
+		exit(1);
+	}
+	gOpenGLContext = SDL_GL_CreateContext(gGraphicsApplicationWindow);
+	if (gOpenGLContext == nullptr)
+	{
+		std::cout << "OpenGL context not available" << std::endl;
+		exit(1);
+	}
+	//initialize the Glad library
+	if (!gladLoadGLLoader(SDL_GL_GetProcAddress)) 
+	{
+		std::cout << "glad was not initialized" << std::endl;
+		exit(1);
+	}
+	GetOpenGLVersionInfo();
+}
+void Input()
+{
+	SDL_Event e;
+	while (SDL_PollEvent(&e) != 0) {
+		if (e.type == SDL_QUIT)
+		{
+			std::cout << "Goodbye!" << std::endl;
+			gQuit = true;
+		}
+	}
+}
+void PreDraw()
+{
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+}
+void Draw()
+{
+
+}
+void MainLoop()
+{
+	while (!gQuit) {
+		Input();
+		PreDraw();
+		Draw();
+		//Update the screen
+		SDL_GL_SwapWindow(gGraphicsApplicationWindow);
+	}
+}
+void CleanUp()
+{
+	SDL_DestroyWindow(gGraphicsApplicationWindow);
+	SDL_Quit();
+}
+int main(int argc, char* argv[])
+{
+	InitializeProgram();
+	MainLoop();
+	CleanUp();
+	return 0;
+}

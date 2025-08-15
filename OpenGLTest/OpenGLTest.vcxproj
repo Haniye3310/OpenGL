@@ -71,19 +71,19 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-    <IncludePath>D:\SDL\SDL2-2.32.8\include;$(IncludePath)</IncludePath>
+    <IncludePath>D:\OpenGLGlad\include;D:\SDL\SDL2-2.32.8\include;$(IncludePath)</IncludePath>
     <LibraryPath>D:\SDL\SDL2-2.32.8\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-    <IncludePath>D:\SDL\SDL2-2.32.8\include;$(IncludePath)</IncludePath>
+    <IncludePath>D:\OpenGLGlad\include;D:\SDL\SDL2-2.32.8\include;$(IncludePath)</IncludePath>
     <LibraryPath>D:\SDL\SDL2-2.32.8\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>D:\SDL\SDL2-2.32.8\include;$(IncludePath)</IncludePath>
+    <IncludePath>D:\OpenGLGlad\include;D:\SDL\SDL2-2.32.8\include;$(IncludePath)</IncludePath>
     <LibraryPath>D:\SDL\SDL2-2.32.8\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>D:\SDL\SDL2-2.32.8\include;$(IncludePath)</IncludePath>
+    <IncludePath>D:\OpenGLGlad\include;D:\SDL\SDL2-2.32.8\include;$(IncludePath)</IncludePath>
     <LibraryPath>D:\SDL\SDL2-2.32.8\lib\x64;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -147,7 +147,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\..\OpenGLGlad\src\glad.c" />
     <ClCompile Include="OpenGLTest.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="OpenGLTest.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
